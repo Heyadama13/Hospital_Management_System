@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="nav-container">
+            <a class="brand" href="index.html">
+                <!-- inline icon -->
+                <svg class="brand-icon" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                    <circle cx="32" cy="32" r="30" fill="#0b66ff"></circle>
+                    <rect x="28" y="16" width="8" height="32" fill="#fff"></rect>
+                    <rect x="16" y="28" width="32" height="8" fill="#fff"></rect>
+                </svg>
+                Hospital<span class="brand-accent">Sys</span>
+            </a>
+
+            <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+
+            <nav id="primary-navigation" class="primary-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="patients.html">Patients</a></li>
+                    <li><a href="appointments.html">Appointments</a></li>
+                    <li><a href="staff.html">Staff</a></li>
+                    <li class="has-dropdown">
+                        <button class="dropdown-toggle" aria-expanded="false" aria-controls="about-submenu">About</button>
+                        <ul id="about-submenu" class="dropdown">
+                            <li><a href="about-overview.html">Overview</a></li>
+                            <li><a href="about-departments.html">Departments</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a class="btn btn-secondary" href="register.html">Register</a>
+                    <a class="btn btn-primary" href="login.html">Login</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- HERO / SLIDER -->
+        <section class="hero" aria-label="Welcome">
+            <div class="hero-slider" data-autoplay="true" data-interval="6000">
+                <div class="slide current">
+                    <div class="slide-inner">
+                        <div class="hero-copy">
+                            <h1>Compassionate Care, Advanced Medicine</h1>
+                            <p>State-of-the-art facilities with a patient-first approach. Book appointments, view services, and manage care with ease.</p>
+                            <p class="hero-ctas">
+                                <a class="btn btn-primary" href="appointments.html">Book Appointment</a>
+                                <a class="btn btn-secondary" href="services.html">View Services</a>
+                            </p>
+                        </div>
+                        <div class="hero-media" aria-hidden="true">
+                            <img src="hospital.jpg" alt="Hospital exterior" />
+                        </div>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="slide-inner">
+                        <div class="hero-copy">
+                            <h1>Expert Doctors & Caring Staff</h1>
+                            <p>Our multidisciplinary team is ready 24/7 to support you and your family.</p>
+                            <p class="hero-ctas">
+                                <a class="btn btn-primary" href="staff.html">Meet the Team</a>
+                                <a class="btn btn-secondary" href="contact.html">Contact Us</a>
+                            </p>
+                        </div>
+                        <div class="hero-media" aria-hidden="true">
+                            <img src="hospital_interior.jpg" alt="Hospital interior" />
+                        </div>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="slide-inner">
+                        <div class="hero-copy">
+                            <h1>Fast, Reliable Emergency Care</h1>
+                            <p>Emergency department open 24 hours with skilled trauma and critical care teams.</p>
+                            <p class="hero-ctas">
+                                <a class="btn btn-primary" href="contact.html">Get Directions</a>
+                                <a class="btn btn-secondary" href="patients.html">Patient Info</a>
+                            </p>
+                        </div>
+                        <div class="hero-media" aria-hidden="true">
+                            <img src="emergency.jpg" alt="Emergency room" />
+                        </div>
+                    </div>
+                </div>
+
+                <button class="slider-nav prev" aria-label="Previous slide">‹</button>
+                <button class="slider-nav next" aria-label="Next slide">›</button>
+                <div class="slider-dots" role="tablist" aria-label="Slide indicators"></div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services" id="services">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <article class="service-card">
+                    <div class="svc-icon">🩺</div>
+                    <div>
+                        <h3>General Consultation</h3>
+                        <p>Comprehensive outpatient consultations with specialists across departments.</p>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <div class="svc-icon">🚑</div>
+                    <div>
+                        <h3>Emergency Care</h3>
+                        <p>Immediate attention from a dedicated emergency medical team.</p>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <div class="svc-icon">🧪</div>
+                    <div>
+                        <h3>Diagnostics & Imaging</h3>
+                        <p>MRI, CT, X-ray and laboratory services for fast, accurate diagnosis.</p>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <div class="svc-icon">🏥</div>
+                    <div>
+                        <h3>Surgical Services</h3>
+                        <p>Modern operating theatres and experienced surgical teams.</p>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <div class="svc-icon">💊</div>
+                    <div>
+                        <h3>Pharmacy</h3>
+                        <p>On-site pharmacy with medication counselling and refill services.</p>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <div class="svc-icon">🤝</div>
+                    <div>
+                        <h3>Outpatient Programs</h3>
+                        <p>Rehabilitation, chronic care management and wellness programs.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- STAFF PROFILES -->
+        <section class="profiles">
+            <h2>Meet Our Team</h2>
+            <div class="profiles-grid">
+                <article class="profile-card">
+                    <img src="data/staff1.jpg" alt="Dr. Alice" />
+                    <div class="profile-body">
+                        <h3>Dr. Alice Admin</h3>
+                        <p class="muted">Chief Medical Officer</p>
+                        <p>Specialist in internal medicine with 15+ years of experience.</p>
+                    </div>
+                </article>
+                <article class="profile-card">
+                    <img src="data/staff2.jpg" alt="Dr. Bob" />
+                    <div class="profile-body">
+                        <h3>Dr. Bob</h3>
+                        <p class="muted">Cardiologist</p>
+                        <p>Expert in cardiovascular care and minimally invasive procedures.</p>
+                    </div>
+                </article>
+                <article class="profile-card">
+                    <img src="data/staff3.jpg" alt="Nina" />
+                    <div class="profile-body">
+                        <h3>Nina Nurse</h3>
+                        <p class="muted">Head Nurse</p>
+                        <p>Leads the nursing team and patient care coordination.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS / REVIEWS -->
+        <section class="reviews">
+            <h2>Patient Reviews</h2>
+            <div class="review-slider" data-interval="5000">
+                <blockquote class="review current">
+                    <p>"Excellent care and friendly staff. They took great care of my family."</p>
+                    <footer>— Jamie R.</footer>
+                </blockquote>
+                <blockquote class="review">
+                    <p>"Quick service in the emergency department and clear communication."</p>
+                    <footer>— S. Patel</footer>
+                </blockquote>
+                <blockquote class="review">
+                    <p>"Thorough doctors and helpful nurses. The appointment system is easy to use."</p>
+                    <footer>— M. Gomez</footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- QUICK CONTACT CTA -->
+        <section class="cta-contact">
+            <div class="cta-grid">
+                <div>
+                    <h2>Have questions?</h2>
+                    <p>Reach out — our team will respond promptly.</p>
+                </div>
+                <div>
+                    <a class="btn btn-primary" href="contact.html">Contact Us</a>
+                    <a class="btn btn-secondary" href="register.html">Register</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+        <footer class="site-footer">
+            <div class="container footer-container">
+                <div class="footer-columns">
+                    <div class="footer-col">
+                        <h3>HospitalSys</h3>
+                        <p>Providing compassionate care since 20XX.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="appointments.html">Appointments</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Contact</h4>
+                        <p>Phone: +1 (555) 123-4567</p>
+                        <p>Email: info@hospital.example</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">© 2025 HospitalSys. All rights reserved.</div>
+            </div>
+        </footer>
+
+        <script src="main.js"></script>
+</body>
+</html>

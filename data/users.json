@@ -1,0 +1,6 @@
+[
+  {"id":1,"name":"Alice Admin","email":"alice.admin@example.com","password":"adminpass","role":"admin"},
+  {"id":2,"name":"Dr. Bob","email":"bob.doctor@example.com","password":"docpass","role":"doctor"},
+  {"id":3,"name":"Nina Nurse","email":"nina.nurse@example.com","password":"nursepass","role":"nurse"},
+  {"id":4,"name":"Sam Staff","email":"sam.staff@example.com","password":"staffpass","role":"staff"}
+]

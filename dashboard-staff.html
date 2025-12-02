@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff Dashboard — HospitalSys</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="index.html">Hospital<span class="brand-accent">Sys</span></a>
+      <nav class="primary-nav" aria-label="Staff navigation">
+        <ul class="nav-list">
+          <li><a href="dashboard-staff.html">Tasks</a></li>
+          <li><a href="staff.html">Directory</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn-secondary" href="index.html">Sign out</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <h1>Staff Dashboard</h1>
+    <p>Welcome, <strong>Sam Staff</strong>. Manage your daily tasks and view the directory.</p>
+
+    <section class="card-grid">
+      <div class="service-card">
+        <h3>Tasks</h3>
+        <p>View assigned tasks for your team.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Directory</h3>
+        <p>Quick links to staff contacts.</p>
+        <a class="btn btn-secondary" href="staff.html">View Directory</a>
+      </div>
+      <div class="service-card">
+        <h3>Appointments</h3>
+        <p>Check appointments you are responsible for.</p>
+        <button class="btn btn-secondary btn-view-appointments">View Appointments</button>
+      </div>
+    </section>
+
+    <section id="appointmentsContainer"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-container">© 2025 HospitalSys</div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="auth.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users — HospitalSys</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="index.html">Hospital<span class="brand-accent">Sys</span></a>
+      <nav class="primary-nav" aria-label="Navigation">
+        <ul class="nav-list">
+          <li><a href="dashboard-admin.html">Dashboard</a></li>
+          <li><a href="users-list.html">Users</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn-secondary" href="index.html">Sign out</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <h1>Users</h1>
+    <p>List of demo users (loaded from <code>data/users.json</code>).</p>
+    <table id="users-table" style="width:100%;border-collapse:collapse">
+      <thead>
+        <tr style="text-align:left;border-bottom:1px solid #e7f0ff;padding:8px"><th>Name</th><th>Email</th><th>Role</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-container">© 2025 HospitalSys</div></footer>
+  <script>
+    async function loadUsers(){
+      const tbody = document.querySelector('#users-table tbody');
+      // Try protected server endpoint first (requires admin JWT)
+      try{
+        const token = localStorage.getItem('token');
+        if (token) {
+          const r = await fetch('/api/users', { headers: { 'Authorization': 'Bearer ' + token } });
+          if (r.ok) {
+            const users = await r.json();
+            users.forEach(u=>{
+              const tr = document.createElement('tr');
+              tr.innerHTML = `<td>${u.name}</td><td>${u.email}</td><td>${u.role||'staff'}</td>`;
+              tbody.appendChild(tr);
+            });
+            return;
+          }
+        }
+      }catch(e){ console.warn('Server users fetch failed, falling back to local', e); }
+
+      // Fallback to local demo users file
+      try{
+        const res = await fetch('data/users.json');
+        const users = await res.json();
+        users.forEach(u=>{
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${u.name}</td><td>${u.email}</td><td>${u.role}</td>`;
+          tbody.appendChild(tr);
+        });
+      }catch(e){console.error(e);}
+    }
+    loadUsers();
+  </script>
+</body>
+</html>

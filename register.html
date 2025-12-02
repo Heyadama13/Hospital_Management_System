@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register — Hospital Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="index.html">
+        <svg class="brand-icon" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="30" fill="#0b66ff"></circle>
+          <rect x="28" y="16" width="8" height="32" fill="#fff"></rect>
+          <rect x="16" y="28" width="32" height="8" fill="#fff"></rect>
+        </svg>
+        Hospital<span class="brand-accent">Sys</span>
+      </a>
+
+      <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle menu">
+        <span class="hamburger"></span>
+      </button>
+
+      <nav id="primary-navigation" class="primary-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="patients.html">Patients</a></li>
+          <li><a href="appointments.html">Appointments</a></li>
+          <li><a href="staff.html">Staff</a></li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" aria-expanded="false" aria-controls="about-submenu">About</button>
+            <ul id="about-submenu" class="dropdown">
+              <li><a href="about-overview.html">Overview</a></li>
+              <li><a href="about-departments.html">Departments</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn-secondary" href="register.html">Register</a>
+          <a class="btn btn-primary" href="login.html">Login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <h1>Create an Account</h1>
+    <form data-api="/api/register" class="register-form">
+      <label>Full name
+        <input class="form-control" name="name" type="text" required placeholder="Your full name">
+      </label>
+      <label>Email address
+        <input class="form-control" name="email" type="email" required placeholder="you@example.com">
+      </label>
+      <label>Password
+        <input class="form-control" name="password" type="password" required placeholder="Create a password">
+      </label>
+      <label>Role
+        <select class="form-control" name="role">
+          <option value="patient" selected>Patient</option>
+          <option value="staff">Staff</option>
+          <option value="doctor">Doctor</option>
+          <option value="nurse">Nurse</option>
+          <option value="admin">Admin</option>
+        </select>
+      </label>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+        <button class="btn btn-primary" type="submit">Create Account</button>
+        <a href="login.html" class="btn btn-secondary">Already have an account?</a>
+      </div>
+    </form>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3>HospitalSys</h3>
+          <p>Providing compassionate care since 20XX.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="appointments.html">Appointments</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>Phone: +1 (555) 123-4567</p>
+          <p>Email: info@hospital.example</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 HospitalSys. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

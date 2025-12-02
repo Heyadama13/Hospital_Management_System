@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor Dashboard — HospitalSys</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="index.html">Hospital<span class="brand-accent">Sys</span></a>
+      <nav class="primary-nav" aria-label="Doctor navigation">
+        <ul class="nav-list">
+          <li><a href="dashboard-doctor.html">My Schedule</a></li>
+          <li><a href="patients.html">My Patients</a></li>
+          <li><a href="appointments.html">Appointments</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn-secondary" href="index.html">Sign out</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <h1>Doctor Dashboard</h1>
+    <p>Welcome, <strong>Dr. Bob</strong>. Here is your schedule and patient list.</p>
+
+    <section class="card-grid">
+      <div class="service-card">
+        <h3>Today's Appointments</h3>
+        <p>3 appointments — open the Appointments section for details.</p>
+        <button class="btn btn-secondary btn-view-appointments">View Appointments</button>
+      </div>
+
+      <div class="service-card">
+        <h3>Patients</h3>
+        <p>Quick access to your assigned patients.</p>
+        <a class="btn btn-secondary" href="patients.html">View Patients</a>
+      </div>
+    </section>
+  <section id="appointmentsContainer"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-container">© 2025 HospitalSys</div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="auth.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
