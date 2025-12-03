@@ -26,25 +26,57 @@
     <h1>Staff Dashboard</h1>
     <p>Welcome, <strong>Sam Staff</strong>. Manage your daily tasks and view the directory.</p>
 
-    <section class="card-grid">
-      <div class="service-card">
-        <h3>Tasks</h3>
-        <p>View assigned tasks for your team.</p>
+    <div class="dashboard-header">
+      <div>
+        <h1>Staff Dashboard</h1>
+        <p>Welcome, <strong class="js-welcome">Sam Staff</strong>.</p>
+      </div>
+      <div class="stats-tiles">
+        <div class="stat-tile">
+          <h4>Team Tasks</h4>
+          <p id="stat-tasks">—</p>
+        </div>
+        <div class="stat-tile">
+          <h4>Open Tickets</h4>
+          <p id="stat-tickets">—</p>
+        </div>
+        <div class="stat-tile">
+          <h4>Appointments</h4>
+          <p id="stat-my-appointments">—</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="dashboard-grid">
+      <div>
+        <section class="chart-card">
+          <h3 style="margin-top:0">Team Activity</h3>
+          <svg id="sparkline" class="sparkline" viewBox="0 0 600 140" preserveAspectRatio="none"></svg>
+        </section>
+
+        <section class="card-grid" style="margin-top:16px">
+          <div class="service-card">
+            <h3>Tasks</h3>
+            <p>View assigned tasks for your team.</p>
+          </div>
+
+          <div class="service-card">
+            <h3>Directory</h3>
+            <p>Quick links to staff contacts.</p>
+            <a class="btn btn-secondary" href="staff.html">View Directory</a>
+          </div>
+        </section>
+
+        <section id="appointmentsContainer"></section>
       </div>
 
-      <div class="service-card">
-        <h3>Directory</h3>
-        <p>Quick links to staff contacts.</p>
-        <a class="btn btn-secondary" href="staff.html">View Directory</a>
-      </div>
-      <div class="service-card">
-        <h3>Appointments</h3>
-        <p>Check appointments you are responsible for.</p>
-        <button class="btn btn-secondary btn-view-appointments">View Appointments</button>
-      </div>
+      <aside>
+        <div class="small-card">
+          <h4 class="widget-title">Today</h4>
+          <p class="muted">No highlights</p>
+        </div>
+      </aside>
     </section>
-
-    <section id="appointmentsContainer"></section>
   </main>
 
   <footer class="site-footer">

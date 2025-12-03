@@ -14,7 +14,7 @@
         <ul class="nav-list">
           <li><a href="dashboard-doctor.html">My Schedule</a></li>
           <li><a href="patients.html">My Patients</a></li>
-          <li><a href="appointments.html">Appointments</a></li>
+          <li><a href="#appointmentsContainer">Appointments</a></li>
         </ul>
         <div class="nav-actions">
           <a class="btn btn-secondary" href="index.html">Sign out</a>
@@ -27,20 +27,58 @@
     <h1>Doctor Dashboard</h1>
     <p>Welcome, <strong>Dr. Bob</strong>. Here is your schedule and patient list.</p>
 
-    <section class="card-grid">
-      <div class="service-card">
-        <h3>Today's Appointments</h3>
-        <p>3 appointments — open the Appointments section for details.</p>
-        <button class="btn btn-secondary btn-view-appointments">View Appointments</button>
+    <div class="dashboard-header">
+      <div>
+        <h1>Doctor Dashboard</h1>
+        <p>Welcome, <strong class="js-welcome">Dr. Bob</strong>.</p>
+      </div>
+      <div class="stats-tiles">
+        <div class="stat-tile">
+          <h4>Patients</h4>
+          <p id="stat-patients">—</p>
+        </div>
+        <div class="stat-tile">
+          <h4>Appointments Today</h4>
+          <p id="stat-my-appointments">—</p>
+        </div>
+        <div class="stat-tile">
+          <h4>Messages</h4>
+          <p id="stat-messages">—</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="dashboard-grid">
+      <div>
+        <section class="chart-card">
+          <h3 style="margin-top:0">My Schedule</h3>
+          <svg id="sparkline" class="sparkline" viewBox="0 0 600 140" preserveAspectRatio="none"></svg>
+        </section>
+
+        <section class="card-grid" style="margin-top:16px">
+          <div class="service-card">
+            <h3>Patients</h3>
+            <p>Quick access to your assigned patients.</p>
+            <a class="btn btn-secondary" href="patients.html">View Patients</a>
+          </div>
+
+          <div class="service-card">
+            <h3>Today's Appointments</h3>
+            <p>3 appointments — details below.</p>
+            <button class="btn btn-secondary btn-view-appointments">View Appointments</button>
+          </div>
+        </section>
+
+        <section id="appointmentsContainer"></section>
       </div>
 
-      <div class="service-card">
-        <h3>Patients</h3>
-        <p>Quick access to your assigned patients.</p>
-        <a class="btn btn-secondary" href="patients.html">View Patients</a>
-      </div>
+      <aside>
+        <div class="small-card">
+          <h4 class="widget-title">Notifications</h4>
+          <p class="muted">No new notifications</p>
+        </div>
+      </aside>
     </section>
-  <section id="appointmentsContainer"></section>
   </main>
 
   <footer class="site-footer">

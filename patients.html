@@ -50,7 +50,9 @@
   <main class="container main-content">
     <h1>Patient Registration</h1>
     <form data-api="/api/patient" class="patient-form">
-      <label>Name<input name="name" required></label>
+      <label>Full name
+        <input class="form-control" name="name" required placeholder="Full name (as on ID)" aria-label="Patient full name">
+      </label>
       <label>Date of Birth<input name="dob" type="date"></label>
       <label>Gender<select name="gender"><option>Female</option><option>Male</option><option>Other</option></select></label>
       <label>Contact<input name="contact" type="tel"></label>

@@ -50,6 +50,48 @@
   </header>
 
   <main class="container main-content">
+    <!-- Reuse hero/slider from homepage for visual continuity -->
+    <section class="hero" aria-label="Services highlights">
+      <div class="hero-slider" data-autoplay="true" data-interval="6000">
+        <div class="slide current">
+          <div class="slide-inner">
+            <div class="hero-copy">
+              <h1>Fast, Reliable Care</h1>
+              <p>Timely services across our hospital network.</p>
+            </div>
+            <div class="hero-media" aria-hidden="true">
+              <img src="fast-reliable.jpg" alt="Fast, reliable care" />
+            </div>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="slide-inner">
+            <div class="hero-copy">
+              <h1>Advanced Diagnostics</h1>
+              <p>State-of-the-art imaging and lab services.</p>
+            </div>
+            <div class="hero-media" aria-hidden="true">
+              <img src="medicine.jpg" alt="Diagnostics and medicine" />
+            </div>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="slide-inner">
+            <div class="hero-copy">
+              <h1>Expert Clinicians</h1>
+              <p>Experienced doctors and nursing teams.</p>
+            </div>
+            <div class="hero-media" aria-hidden="true">
+              <img src="doctors.jpg" alt="Our clinicians" />
+            </div>
+          </div>
+        </div>
+        <button class="slider-nav prev" aria-label="Previous slide">‹</button>
+        <button class="slider-nav next" aria-label="Next slide">›</button>
+        <div class="slider-dots" role="tablist" aria-label="Slide indicators"></div>
+      </div>
+    </section>
+
     <h1>Our Services</h1>
     <p>We provide a wide range of medical services. Below are some of the highlights.</p>
 
@@ -65,6 +107,7 @@
         <div>
           <h3>Emergency Care</h3>
           <p>24/7 emergency services with triage and trauma support.</p>
+          <p><a class="btn btn-secondary" href="services-emergency.html">Learn more</a></p>
         </div>
       </article>
 
@@ -78,6 +121,7 @@
         <div>
           <h3>Outpatient Clinics</h3>
           <p>General and specialty outpatient clinics for scheduled visits.</p>
+          <p><a class="btn btn-secondary" href="services-outpatient.html">Learn more</a></p>
         </div>
       </article>
 
@@ -90,6 +134,7 @@
         <div>
           <h3>Surgical Services</h3>
           <p>Modern operating suites and perioperative care.</p>
+          <p><a class="btn btn-secondary" href="services-surgery.html">Learn more</a></p>
         </div>
       </article>
 
@@ -104,6 +149,7 @@
         <div>
           <h3>Diagnostic Imaging</h3>
           <p>X-ray, MRI, CT and ultrasound with fast reporting.</p>
+          <p><a class="btn btn-secondary" href="services-radiology.html">Learn more</a></p>
         </div>
       </article>
 

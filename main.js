@@ -8,12 +8,34 @@
 	function showLoader(ms){ _loader.classList.add('active'); if(ms) setTimeout(()=>_loader.classList.remove('active'), ms); }
 	function hideLoader(){ _loader.classList.remove('active'); }
 
+	// Inject back/forward buttons into header left side
+	(function addNavControls(){
+		const navContainer = document.querySelector('.nav-container');
+		if(!navContainer) return;
+		let controls = navContainer.querySelector('.nav-controls');
+		if(controls) return;
+		controls = document.createElement('div');
+		controls.className = 'nav-controls';
+		controls.innerHTML = `
+			<button id="btn-back" title="Back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+			<button id="btn-forward" title="Forward" aria-label="Forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+		`;
+		// insert before the brand link
+		const brand = navContainer.querySelector('.brand');
+		if(brand) navContainer.insertBefore(controls, brand);
+		const btnBack = controls.querySelector('#btn-back');
+		const btnForward = controls.querySelector('#btn-forward');
+		btnBack.addEventListener('click', ()=>{ try{ history.back(); }catch(e){} });
+		btnForward.addEventListener('click', ()=>{ try{ history.forward(); }catch(e){} });
+	})();
+
 	// If user already logged in and is on login/register page, send them to profile
 	(function autoRedirectIfLoggedIn(){
 		try{
 			const user = JSON.parse(localStorage.getItem('user')||'null');
 			const path = location.pathname.split('/').pop();
-			if (user && user.email && (path === 'login.html' || path === 'register.html' || path === '')) {
+			// Allow admin users to access the register page to create new users.
+			if (user && user.email && (path === 'login.html' || (path === 'register.html' && user.role !== 'admin') || path === '')) {
 				showLoader(600);
 				setTimeout(()=> location.href = 'profile.html', 600);
 			}
@@ -95,6 +117,40 @@
 					}
 					if (submitBtn) submitBtn.disabled = false;
 					return;
+				}
+
+				// If this was a register attempt, try to auto-login the new user then redirect to profile
+				if (url && url.endsWith('/register')) {
+					// If server returned success, attempt to login using the same credentials
+					try {
+						const loginRes = await fetch('/api/login', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json' },
+							body: JSON.stringify({ email: payload.email, password: payload.password })
+						});
+						const loginData = await loginRes.json().catch(()=>null);
+						if (loginRes.ok && loginData && loginData.user) {
+							if (loginData.token) try{ localStorage.setItem('token', loginData.token); }catch(e){}
+							try{ localStorage.setItem('user', JSON.stringify(loginData.user)); }catch(e){}
+							showLoader(700);
+							setTimeout(()=> window.location.href = 'profile.html', 700);
+							if (submitBtn) submitBtn.disabled = false;
+							return;
+						}
+					} catch (e) {
+						// login attempt failed - will fall back to client-only fallback below
+					}
+					// Fallback: persist a minimal user object to localStorage so UI can continue
+					try{
+						const role = payload.role || 'patient';
+						const userObj = { name: payload.name, email: payload.email, role };
+						localStorage.setItem('user', JSON.stringify(userObj));
+						localStorage.setItem('token', '');
+						showLoader(700);
+						setTimeout(()=> window.location.href = 'profile.html', 700);
+						if (submitBtn) submitBtn.disabled = false;
+						return;
+					}catch(e){/* ignore */}
 				}
 
 				// Non-login form submissions
@@ -246,7 +302,8 @@
 			let user = null;
 			try{ user = JSON.parse(localStorage.getItem('user')||'null'); }catch(e){user=null}
 			if(user && user.email){
-				const prof = document.createElement('a'); prof.className='btn btn-secondary'; prof.href='profile.html'; prof.textContent='My Profile';
+					// show profile link
+					const prof = document.createElement('a'); prof.className='btn btn-secondary'; prof.href='profile.html'; prof.textContent='My Profile';
 				const logout = document.createElement('button'); logout.className='btn btn-primary'; logout.textContent='Logout'; logout.addEventListener('click', ()=>{ localStorage.removeItem('user'); localStorage.removeItem('token'); render(); location.href='index.html'; });
 				navActions.appendChild(prof); navActions.appendChild(logout);
 			} else {

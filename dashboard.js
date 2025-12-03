@@ -74,4 +74,53 @@ document.addEventListener('DOMContentLoaded', async ()=>{
     });
   });
 
+  // Render dashboard stats and sparkline chart if present
+  (async function renderDashboard(){
+    // gather basic counts
+    let appointments = null; try{ appointments = await fetchAppointments(); }catch(e){appointments=null}
+    let users = null; try{ const r=await fetch('/api/users'); if(r.ok) users=await r.json(); }catch(e){users=null}
+    let patients = null; try{ const r=await fetch('/api/patients'); if(r.ok) patients=await r.json(); }catch(e){patients=null}
+
+    // populate some stat tiles if present
+    try{
+      const elNewPatients = document.getElementById('stat-new-patients'); if(elNewPatients) elNewPatients.textContent = (patients && patients.length) ? String(patients.length) : '0';
+      const elMyAppts = document.getElementById('stat-my-appointments'); if(elMyAppts){
+        const myCount = (appointments && Array.isArray(appointments) && user && user.email) ? appointments.filter(a=> (a.email||'').toLowerCase() === (user.email||'').toLowerCase()).length : (appointments? appointments.length:0);
+        elMyAppts.textContent = String(myCount);
+      }
+      const elTasks = document.getElementById('stat-tasks'); if(elTasks) elTasks.textContent = '—';
+      const elPatients = document.getElementById('stat-patients'); if(elPatients) elPatients.textContent = (patients && patients.length)? String(patients.length): '—';
+      const elTotalUsers = document.getElementById('stat-total-users'); if(elTotalUsers) elTotalUsers.textContent = (users && users.length)? String(users.length): '—';
+      const elOpenAppts = document.getElementById('stat-open-appointments'); if(elOpenAppts) elOpenAppts.textContent = (appointments && appointments.length)? String(appointments.length): '0';
+    }catch(e){/* ignore */}
+
+    // render sparkline from appointment dates (fallback to random)
+    const svg = document.getElementById('sparkline');
+    if(svg){
+      let points = [];
+      if(Array.isArray(appointments) && appointments.length){
+        // bucket counts by day (last 10 days)
+        const counts = {};
+        const now = new Date();
+        for(let i=9;i>=0;i--){ const d = new Date(now); d.setDate(now.getDate()-i); counts[d.toDateString()] = 0; }
+        appointments.forEach(a=>{
+          const d = a.date ? new Date(a.date) : (a.created_at ? new Date(a.created_at) : null);
+          if(d){ const key = d.toDateString(); if(key in counts) counts[key]++; }
+        });
+        points = Object.keys(counts).map(k=>counts[k]);
+      } else {
+        // fallback synthetic data
+        points = Array.from({length:10}, ()=>Math.round(Math.random()*6));
+      }
+
+      // normalize to svg coordinates
+      const w = 600, h = 140, pad = 8;
+      const max = Math.max(...points,1);
+      const step = (w-2*pad)/(points.length-1);
+      const coords = points.map((v,i)=>`${pad + i*step},${h - pad - ((v/max)*(h-2*pad))}`);
+      const poly = coords.join(' ');
+      svg.innerHTML = `<polyline fill='none' stroke='${getComputedStyle(document.documentElement).getPropertyValue('--blue') || '#0b66ff'}' stroke-width='3' points='${poly}' stroke-linecap='round' stroke-linejoin='round' />`;
+    }
+  })();
+
 });

@@ -14,7 +14,7 @@
         <ul class="nav-list">
           <li><a href="dashboard-admin.html">Overview</a></li>
           <li><a href="users-list.html">Users</a></li>
-          <li><a href="appointments.html">Appointments</a></li>
+          <li><a href="#appointmentsContainer">Appointments</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="nav-actions">
@@ -25,23 +25,69 @@
   </header>
 
   <main class="container main-content">
-    <h1>Admin Dashboard</h1>
-    <p>Welcome, <strong>Alice Admin</strong>. Use the links to manage users and view appointments.</p>
+    <div class="dashboard-header">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, <strong class="js-welcome">Alice Admin</strong>. Manage the hospital data.</p>
+      </div>
+      <div class="stats-tiles">
+        <div class="stat-tile">
+          <h4>Total Users</h4>
+          <p id="stat-total-users">—</p>
+        </div>
+        <div class="stat-tile">
+          <h4>Open Appointments</h4>
+          <p id="stat-open-appointments">—</p>
+        </div>
+        <div class="stat-tile">
+          <h4>Patients</h4>
+          <p id="stat-patients">—</p>
+        </div>
+      </div>
+    </div>
 
-    <section class="card-grid">
-      <div class="service-card">
-        <h3>Users</h3>
-        <p>View and manage staff, doctors, nurses, and admins.</p>
-        <a class="btn btn-secondary" href="users-list.html">Open Users</a>
+    <section class="dashboard-grid">
+      <div>
+        <section class="chart-card">
+          <h3 style="margin-top:0">Hospital Survey</h3>
+          <svg id="sparkline" class="sparkline" viewBox="0 0 600 140" preserveAspectRatio="none"></svg>
+        </section>
+
+        <section class="card-grid" style="margin-top:16px">
+          <div class="service-card">
+            <h3>Users</h3>
+            <p>View and manage staff, doctors, nurses, and admins.</p>
+                <a class="btn btn-secondary" href="users-list.html">Open Users</a>
+          </div>
+
+          <div class="service-card">
+            <h3>Appointments</h3>
+            <p>View recent appointment requests and manage scheduling.</p>
+            <button class="btn btn-secondary btn-view-appointments">View Appointments</button>
+          </div>
+        </section>
+
+          <!-- Inline users widget for quick admin access on the dashboard -->
+          <section class="card" style="margin-top:16px">
+            <h3 style="margin-top:0">Staff & Users</h3>
+            <p class="muted">Quick list of users for admin review.</p>
+            <div id="dashboardUsers" class="users-grid" aria-live="polite" style="margin-top:12px"></div>
+          </section>
+
+          <section id="appointmentsContainer"></section>
       </div>
 
-      <div class="service-card">
-        <h3>Appointments</h3>
-        <p>View recent appointment requests and manage scheduling.</p>
-        <button class="btn btn-secondary btn-view-appointments">View Appointments</button>
-      </div>
+      <aside>
+        <div class="small-card">
+          <h4 class="widget-title">Overview</h4>
+          <p class="muted">Quick summary of recent activity.</p>
+        </div>
+        <div class="small-card">
+          <h4 class="widget-title">Hospital Earnings</h4>
+          <p class="muted">$—</p>
+        </div>
+      </aside>
     </section>
-  <section id="appointmentsContainer"></section>
   </main>
 
   <footer class="site-footer">
@@ -50,6 +96,8 @@
 
   <script src="main.js"></script>
   <script src="auth.js"></script>
+  <script src="users-widget.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', ()=>{ if(document.getElementById('dashboardUsers')) loadUsersTo('dashboardUsers'); });</script>
   <script src="dashboard.js"></script>
 </body>
 </html>

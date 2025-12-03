@@ -14,7 +14,7 @@
         <ul class="nav-list">
           <li><a href="dashboard-nurse.html">Tasks</a></li>
           <li><a href="patients.html">Patients</a></li>
-          <li><a href="appointments.html">Appointments</a></li>
+          <li><a href="#appointmentsContainer">Appointments</a></li>
         </ul>
         <div class="nav-actions">
           <a class="btn btn-secondary" href="index.html">Sign out</a>
@@ -24,10 +24,35 @@
   </header>
 
   <main class="container main-content">
-    <h1>Nurse Dashboard</h1>
-    <p>Welcome, <strong>Nina Nurse</strong>. See your tasks and patient assignments.</p>
+    <div class="dashboard-header">
+      <div>
+        <h1>Nurse Dashboard</h1>
+        <p>Welcome, <strong class="js-welcome">Nina Nurse</strong>. Overview of your day.</p>
+      </div>
+      <div class="stats-tiles">
+        <div class="stat-tile">
+          <h4>New Patients</h4>
+          <p id="stat-new-patients">—</p>
+        </div>
+        <div class="stat-tile">
+          <h4>My Appointments</h4>
+          <p id="stat-my-appointments">—</p>
+        </div>
+        <div class="stat-tile">
+          <h4>Today's Tasks</h4>
+          <p id="stat-tasks">—</p>
+        </div>
+      </div>
+    </div>
 
-    <section class="card-grid">
+    <section class="dashboard-grid">
+      <div>
+        <section class="chart-card">
+          <h3 style="margin-top:0">Appointments Trend</h3>
+          <svg id="sparkline" class="sparkline" viewBox="0 0 600 140" preserveAspectRatio="none"></svg>
+        </section>
+
+        <section class="card-grid" style="margin-top:16px">
       <div class="service-card">
         <h3>Assigned Patients</h3>
         <p>4 patients assigned to your shift.</p>
@@ -39,9 +64,24 @@
         <p>View appointments assigned to you or created by you.</p>
         <button class="btn btn-secondary btn-view-appointments">View Appointments</button>
       </div>
-    </section>
+        </section>
 
-    <section id="appointmentsContainer"></section>
+        <section id="appointmentsContainer"></section>
+      </div>
+
+      <aside>
+        <div class="small-card">
+          <h4 class="widget-title">Quick Actions</h4>
+          <p><a class="btn btn-primary" href="appointments.html">Book Appointment</a></p>
+          <p><a class="btn btn-secondary" href="patients.html">Add Patient</a></p>
+        </div>
+
+        <div class="small-card">
+          <h4 class="widget-title">Recent Reviews</h4>
+          <p class="muted">No new reviews</p>
+        </div>
+      </aside>
+    </section>
   </main>
 
   <footer class="site-footer">

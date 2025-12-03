@@ -50,19 +50,40 @@
   <main class="container main-content">
     <h1>Book an Appointment</h1>
     <form data-api="/api/appointment" class="appointment-form">
-      <label>Patient Name<input name="patient_name" required></label>
-      <label>Email<input name="email" type="email"></label>
-      <label>Phone<input name="phone" type="tel"></label>
-      <label>Department<select name="department">
-        <option>Emergency</option>
-        <option>Cardiology</option>
-        <option>Neurology</option>
-        <option>Radiology</option>
-        <option>Oncology</option>
-      </select></label>
-      <label>Date<input name="date" type="date" required></label>
-      <label>Time<input name="time" type="time"></label>
-      <label>Notes<textarea name="notes" rows="3"></textarea></label>
+      <label>Patient Full Name
+        <input class="form-control" name="patient_name" required placeholder="Full name (as on ID)" aria-label="Patient full name">
+      </label>
+
+      <label>Email
+        <input class="form-control" name="email" type="email" placeholder="you@example.com" aria-label="Email address">
+      </label>
+
+      <label>Phone
+        <input class="form-control" name="phone" type="tel" placeholder="e.g. +1 555 123 4567" aria-label="Phone number">
+      </label>
+
+      <label>Department
+        <select class="form-control" name="department" aria-label="Department">
+          <option>Emergency</option>
+          <option>Cardiology</option>
+          <option>Neurology</option>
+          <option>Radiology</option>
+          <option>Oncology</option>
+        </select>
+      </label>
+
+      <label>Date
+        <input class="form-control" name="date" type="date" required aria-label="Appointment date">
+      </label>
+
+      <label>Time
+        <input class="form-control" name="time" type="time" aria-label="Appointment time">
+      </label>
+
+      <label>Notes
+        <textarea class="form-control" name="notes" rows="3" placeholder="Optional details (symptoms, preferences)" aria-label="Notes"></textarea>
+      </label>
+
       <button class="btn btn-primary" type="submit">Request Appointment</button>
     </form>
   </main>
